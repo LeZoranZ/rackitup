@@ -26,12 +26,17 @@
   "item.rackitup.salmon_jerky": "Gedroogde zalm",
 
   "recipeType.drying": "Drogen",
+  "emi.category.rackitup.drying": "Drogen",
 
   "jei.rackitup.drying_time": "%ss",
   "jei.rackitup.drying_time.hours": "%sh ",
   "jei.rackitup.drying_time.minutes": "%sm ",
   "jei.rackitup.drying_time.seconds": "%ss",
   "jei.rackitup.drying_speed_mult": "Snelheidvermenigvuldiger: x%s",
+
+  "tag.item.rackitup.valid_campfires": "Campvuur",
+  "tag.block.rackitup.drying_racks": "Droogrek",
+  "tag.block.rackitup.valid_boosters": "Booster",
 
   "config.rackitup.title": "Rack It Up",
   "config.rackitup.boolean": "%s: %s",

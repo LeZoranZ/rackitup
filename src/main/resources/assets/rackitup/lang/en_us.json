@@ -26,12 +26,17 @@
   "item.rackitup.salmon_jerky": "Salmon Jerky",
 
   "recipeType.drying": "Drying",
+  "emi.category.rackitup.drying": "Drying",
 
   "jei.rackitup.drying_time": "%ss",
   "jei.rackitup.drying_time.hours": "%sh ",
   "jei.rackitup.drying_time.minutes": "%sm ",
   "jei.rackitup.drying_time.seconds": "%ss",
   "jei.rackitup.drying_speed_mult": "Speed Multiplier: x%s",
+
+  "tag.item.rackitup.valid_campfires": "Campfire",
+  "tag.block.rackitup.drying_racks": "Drying Rack",
+  "tag.block.rackitup.valid_boosters": "Booster",
 
   "config.rackitup.title": "Rack It Up",
   "config.rackitup.boolean": "%s: %s",

@@ -26,12 +26,17 @@
   "item.rackitup.salmon_jerky": "鲑鱼干",
 
   "recipeType.drying": "晾干",
+  "emi.category.rackitup.drying": "晾干",
 
   "jei.rackitup.drying_time": "%s秒",
   "jei.rackitup.drying_time.hours": "%s小时",
   "jei.rackitup.drying_time.minutes": "%s分钟",
   "jei.rackitup.drying_time.seconds": "%s秒",
   "jei.rackitup.drying_speed_mult": "速度倍率: x%s",
+
+  "tag.item.rackitup.valid_campfires": "营火",
+  "tag.block.rackitup.drying_racks": "晾干架",
+  "tag.block.rackitup.valid_boosters": "Booster",
 
   "config.rackitup.title": "晾干架扩展",
   "config.rackitup.boolean": "%s: %s",
