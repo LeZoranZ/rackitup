@@ -3,6 +3,7 @@ package me.zoranz.rackitup.block.entity;
 import me.zoranz.rackitup.Config;
 import me.zoranz.rackitup.recipe.DryingRecipe;
 import me.zoranz.rackitup.recipe.MRecipes;
+import me.zoranz.rackitup.tag.MTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 import org.jetbrains.annotations.Nullable;
@@ -66,16 +68,32 @@ public class DryingRackBlockEntity extends BlockEntity {
         boolean campfireRequired = Config.CONFIG.campfireRequired.get();
         boolean weatherInteraction = Config.CONFIG.weatherInteractions.get();
         boolean boosting = Config.CONFIG.boosterCampfires.get();
-        double boostMult = Config.CONFIG.campfireBoost.get();
+        boolean validBooster = below.is(MTags.VALID_BOOSTERS);
 
-        boolean isCampfire = below.getBlock() instanceof CampfireBlock;
-        boolean isLit = CampfireBlock.isLitCampfire(level.getBlockState(pos.below()));
+        boolean shouldBoost = false;
+
+        //boolean isCampfire = below.getBlock() instanceof CampfireBlock;
+        //boolean isLit = CampfireBlock.isLitCampfire(level.getBlockState(pos.below()));
         boolean isRaining = level.isRainingAt(rack.getBlockPos()) && level.canSeeSky(rack.getBlockPos());
 
-        if(campfireRequired){
-            if(!isCampfire) return;
-            if(!isLit) return;
+        if(boosting && validBooster){
+            // if campfire
+            if(below.getBlock() instanceof CampfireBlock){
+                // only boost if campfire is lit, myb make configurable later
+                shouldBoost = CampfireBlock.isLitCampfire(level.getBlockState(pos.below()));
+            }
+
+            //if furnace-like
+            else if(below.hasProperty(BlockStateProperties.LIT)){
+                shouldBoost = below.getValue(BlockStateProperties.LIT);
+            }
+
+            // for everything else in the tag just enable boost by default
+            else {shouldBoost = true;}
         }
+
+        // if booster required but booster block doesn't meet conditions
+        if(campfireRequired && !shouldBoost){return;}
 
         DryingRecipe recipe = match.get().value();
         rack.maxProgress = recipe.getDryingTime();
@@ -83,7 +101,7 @@ public class DryingRackBlockEntity extends BlockEntity {
         if(weatherInteraction && isRaining){
             rack.progress = Math.max(0, rack.progress-1);
         } else {
-            double boost = (boosting && isCampfire && isLit) ? Math.max(1, boostMult) : 1;
+            double boost = shouldBoost ? Math.max(1, Config.CONFIG.campfireBoost.get()) : 1;
             rack.progress += boost;
         }
 
