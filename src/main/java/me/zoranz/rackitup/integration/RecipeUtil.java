@@ -10,12 +10,9 @@ import java.util.List;
 
 public class RecipeUtil {
 
-    public static List<DryingRecipe> getDryingRecipes(){
+    public static List<RecipeHolder<DryingRecipe>> getDryingRecipes(){
         RecipeManager manager = Minecraft.getInstance().level.getRecipeManager();
-        return manager.getAllRecipesFor(MRecipes.DRYING.get())
-                .stream()
-                .map(RecipeHolder::value)
-                .toList();
+        return manager.getAllRecipesFor(MRecipes.DRYING.get());
     }
 
 }

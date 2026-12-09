@@ -7,6 +7,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 @JeiPlugin
 public class JEIPlugin implements IModPlugin {
@@ -23,6 +24,8 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(Drying.DRYING, RecipeUtil.getDryingRecipes());
+        registration.addRecipes(Drying.DRYING, RecipeUtil.getDryingRecipes().stream()
+                .map(RecipeHolder::value)
+                .toList());
     }
 }

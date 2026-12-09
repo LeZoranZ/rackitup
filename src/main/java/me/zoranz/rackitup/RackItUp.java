@@ -2,12 +2,14 @@ package me.zoranz.rackitup;
 
 import me.zoranz.rackitup.block.MBlocks;
 import me.zoranz.rackitup.block.entity.MBlockEntities;
+import me.zoranz.rackitup.compat.ModCompat;
 import me.zoranz.rackitup.item.MItems;
 import me.zoranz.rackitup.recipe.MRecipes;
 import me.zoranz.rackitup.tab.MTabs;
 import net.minecraft.core.Direction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;

@@ -26,12 +26,17 @@
   "item.rackitup.salmon_jerky": "鲑鱼干",
 
   "recipeType.drying": "晾干",
+  "emi.category.rackitup.drying": "晾干",
 
   "jei.rackitup.drying_time": "%s秒",
   "jei.rackitup.drying_time.hours": "%s小时",
   "jei.rackitup.drying_time.minutes": "%s分钟",
   "jei.rackitup.drying_time.seconds": "%s秒",
   "jei.rackitup.drying_speed_mult": "速度倍率: x%s",
+
+  "tag.item.rackitup.valid_campfires": "营火",
+  "tag.block.rackitup.drying_racks": "晾干架",
+  "tag.block.rackitup.valid_boosters": "Booster",
 
   "rackitup.configuration.title": "晾干架扩展",
   "rackitup.configuration.section.rackitup.common.toml": "晾干架扩展",
@@ -46,5 +51,7 @@
   "config.rackitup.requireCampfire.tooltip": "§e晾干架需要在其下方放置营火才能工作",
   "config.rackitup.weatherInteractions.tooltip": " §e直接暴露在雨水下会取消晾干进度",
   "config.rackitup.campfireBoosting.tooltip": " §e放置在晾干架下方的营火会加快晾干速度",
-  "config.rackitup.boostAmount.tooltip": "§e营火加速时晾干速度提升多少（倍率）"
+  "config.rackitup.boostAmount.tooltip": "§e营火加速时晾干速度提升多少（倍率）",
+
+  "block_type.rackitup.drying_rack": "%s晾干架"
 }
